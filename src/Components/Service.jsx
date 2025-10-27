@@ -153,12 +153,12 @@ const Service = () => {
         </div>
       </section>
 
-      <section className="bg-[#0c0c0f] text-white py-16 px-6 md:px-12 lg:px-20">
+      <section className="bg-gradient-to-t from-gray-200 to-yellow-100 text-gray-200 py-16 px-6 md:px-12 lg:px-20">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-extrabold mb-3">
             <span className="text-yellow-500">SERVICES</span>
           </h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
+          <p className="text-gray-600 max-w-xl mx-auto">
             We provide premium food experiences — from cozy dinners to grand
             events. Choose your service to explore details.
           </p>
@@ -171,7 +171,7 @@ const Service = () => {
               <div
                 key={service.id}
                 onClick={() => handleSelect(service)}
-                className={`bg-[#1b1b1f] p-6 rounded-xl text-center cursor-pointer transition-all duration-300 border ${selectedService?.id === service.id
+                className={`bg-[#1e1e22] p-6 rounded-xl text-center cursor-pointer transition-all duration-300 border ${selectedService?.id === service.id
                     ? "border-yellow-500 scale-105"
                     : "border-transparent hover:border-yellow-500 hover:scale-105"
                   }`}

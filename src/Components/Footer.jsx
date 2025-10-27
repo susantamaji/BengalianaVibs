@@ -4,7 +4,7 @@ import logo from "../assets/logo.png"
 
 const Footer = () => {
   return (
-    <footer className="bg-white text-gray-700 py-12 border-t border-gray-100">
+    <footer className="bg-gradient-to-t from-gray-200 to-yellow-100 text-gray-700 py-12 border-t border-gray-100">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-6">
         {/* Brand */}
         <div>
@@ -39,7 +39,7 @@ const Footer = () => {
 
         {/* About Us */}
         <div>
-          <h3 className="text-lg font-semibold text-red-500 mb-4">About Us</h3>
+          <h3 className="text-lg font-semibold text-yellow-500 mb-4">About Us</h3>
           <ul className="space-y-2 text-sm">
             {["About Us", "Service Us", "Contact", "Company"].map((item) => (
               <li key={item}>
@@ -56,7 +56,7 @@ const Footer = () => {
 
         {/* Company */}
         <div>
-          <h3 className="text-lg font-semibold text-red-500 mb-4">Company</h3>
+          <h3 className="text-lg font-semibold text-yellow-500 mb-4">Company</h3>
           <ul className="space-y-2 text-sm">
             {["Partnership", "Terms of Use", "Privacy", "Sitemap"].map(
               (item) => (
@@ -75,7 +75,7 @@ const Footer = () => {
 
         {/* Subscribe */}
         <div>
-          <h3 className="text-lg font-semibold text-red-500 mb-4">
+          <h3 className="text-lg font-semibold text-yellow-500 mb-4">
             Get in touch
           </h3>
           <p className="text-sm text-gray-500 mb-4">
@@ -86,9 +86,9 @@ const Footer = () => {
             <input
               type="email"
               placeholder="Email"
-              className="flex-1 px-4 py-2 rounded-l-full bg-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-red-300 transition"
+              className="flex-1 px-4 py-2 rounded-l-full bg-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-300 transition"
             />
-            <button className="px-5 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-r-full transition-all duration-300">
+            <button className="px-5 py-2 bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium rounded-r-full transition-all duration-300">
               Subscribe
             </button>
           </div>
@@ -97,7 +97,7 @@ const Footer = () => {
 
       {/* Bottom */}
       <div className="text-center text-sm text-gray-400 mt-10">
-        Copyright © {new Date().getFullYear()} <span className="text-red-500 font-semibold">BengalianaVives</span>.
+        Copyright © {new Date().getFullYear()} <span className="text-yellow-700 font-semibold">BengalianaVibes</span>.
         <p className="pt-2">DESIGNED & DEVELOPED BY: LK TECHNOLOGY</p>
       </div>
     </footer>

@@ -48,7 +48,7 @@ function About() {
           <div className="absolute inset-0 bg-black/50" />
         </div>
         {/* Content */}
-        <div className="relative max-w-7xl  px-20 py-20 text-center md:text-left">
+        <div className="relative px-20 py-20 text-center md:text-center">
           <h1 className="text-4xl md:text-5xl mt-[100px] font-bold mb-4 hover:text-cyan-500 transition duration-300">ABOUT US</h1>
           {/* Breadcrumb */}
           <p className="mt-4 text-sm font-bold">
@@ -120,7 +120,7 @@ function About() {
                        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500 
                        transition duration-300 ease-in-out transform hover:-translate-y-0.5"
             >
-              {isContentExpanded ? 'Hide Extra Content' : 'About Us →'}
+              {isContentExpanded ? 'Hide Extra Content' : 'See More →'}
             </button>
 
             {/* Extra Content - Conditional Rendering with Transition */}

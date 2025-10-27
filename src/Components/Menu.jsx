@@ -120,7 +120,7 @@ function Menu() {
           <div className="absolute inset-0 bg-black/50" />
         </div>
         {/* Content */}
-        <div className="relative max-w-7xl  px-20 py-20 text-center md:text-left">
+        <div className="relative px-20 py-20 text-center md:text-center">
           <h1 className="text-4xl md:text-5xl mt-[100px] font-bold mb-4 hover:text-yellow-500 transition duration-300">OUR MENU</h1>
           {/* Breadcrumb */}
           <p className="mt-4 text-sm font-bold">

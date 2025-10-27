@@ -9,7 +9,7 @@ function Navbar() {
 
   // Reusable underline animation for active route
   const underlineClass = (isActive) =>
-    `relative px-1 duration-300 ${isActive ? "text-yellow-600 font-semibold" : "text-orange-600"
+    `relative px-1 duration-300 ${isActive ? "text-yellow-600 font-semibold" : "text-orange-900"
     } after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-orange-400 after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full hover:text-yellow-600`;
 
   const handelclick = () => {
@@ -74,7 +74,7 @@ function Navbar() {
 
         {/* Download App Button */}
         <div className="hidden md:block">
-          <button onClick={handelclick} className="bg-red-500 text-white px-6 py-2 rounded-full hover:bg-red-600 transition text-sm lg:text-base">
+          <button onClick={handelclick} className="bg-yellow-500 text-gray-800 font-bold px-6 py-2 rounded-full hover:bg-red-600 transition text-sm lg:text-base">
             Download App
           </button>
         </div>

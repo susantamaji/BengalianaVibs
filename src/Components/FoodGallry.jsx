@@ -68,9 +68,9 @@ function FoodGallry() {
         </div>
       </section>
 
-      <div className="bg-[#0f1a17] text-white py-16 px-6 md:px-12 lg:px-24">
-        <h2 className="text-4xl font-bold text-center mb-12">
-          Our <span className="text-yellow-500">Food Stories</span>
+      <div className="bg-gradient-to-t from-gray-200 to-yellow-100 text-white py-16 px-6 md:px-12 lg:px-24">
+        <h2 className="text-4xl font-bold text-center mb-12 text-gray-700">
+          Our <span className="text-yellow-700">Food Stories</span>
         </h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
