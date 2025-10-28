@@ -59,7 +59,7 @@ function FoodGallry() {
         </div>
         {/* Content */}
         <div className="relative  md:text-center px-20 py-20 text-center ">
-          <h1 className="text-4xl md:text-5xl mt-[100px] font-bold mb-4 hover:text-cyan-500 transition duration-300">OUR SERVICES</h1>
+          <h1 className="text-4xl md:text-5xl mt-[100px] font-bold mb-4 hover:text-cyan-500 transition duration-300">OUR GALLERY</h1>
           {/* Breadcrumb */}
           <p className="mt-4 text-2xl font-bold">
             <a href="#" className="text-yellow-500 hover:underline"> <NavLink to={"/"}>Home</NavLink></a> /

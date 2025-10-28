@@ -162,14 +162,14 @@ const Home = () => {
 
             {/* Search Bar */}
             <div className="relative w-full md:w-[80%] mx-auto md:mx-0 mt-4">
-              <input
+              {/* <input
                 type="text"
                 placeholder="Search food"
                 className="w-full px-5 py-3 rounded-full shadow-md border border-gray-200 focus:outline-none text-gray-700 placeholder-gray-400"
               />
               <button className="absolute right-3 top-1/2 transform -translate-y-1/2 bg-yellow-400 hover:bg-yellow-500 text-white p-2 rounded-full transition">
                 <Search size={20} />
-              </button>
+              </button> */}
             </div>
 
             {/* Buttons */}
@@ -178,10 +178,10 @@ const Home = () => {
                 Download App
               </button>
 
-              <button className="flex items-center gap-2 px-5 py-3 rounded-full border border-gray-300 hover:bg-gray-100 transition text-gray-700">
+              {/* <button className="flex items-center gap-2 px-5 py-3 rounded-full border border-gray-300 hover:bg-gray-100 transition text-gray-700">
                 <Play size={20} className="text-red-500" />
                 Watch Video
-              </button>
+              </button> */}
             </div>
           </div>
 
