@@ -131,7 +131,7 @@ function About() {
               <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">
                 <h3 className="text-xl font-semibold mb-2 text-amber-800">Our Culinary Philosophy</h3>
                 <p className="text-gray-700">
-                  At **Bangaliana Vibes**, our passion is bringing the authentic, soulful flavors of Bengali cuisine to your table. We source the freshest ingredients to recreate traditional recipes passed down through generations. Our commitment is not just to food, but to an unforgettable cultural experience. Come, taste the true soul of Bengal!
+                  At <b>Bangaliana Vibes</b>, our passion is bringing the authentic, soulful flavors of Bengali cuisine to your table. We source the freshest ingredients to recreate traditional recipes passed down through generations. Our commitment is not just to food, but to an unforgettable cultural experience. Come, taste the true soul of Bengal!
                 </p>
               </div>
             </div>

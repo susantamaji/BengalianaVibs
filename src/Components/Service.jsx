@@ -166,7 +166,7 @@ const Service = () => {
 
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Left side: Services grid */}
-          <div className="lg:w-1/2 grid sm:grid-cols-2 gap-6">
+          <div className="lg:w-1/2 grid sm:grid-cols-1 gap-6">
             {services.map((service) => (
               <div
                 key={service.id}

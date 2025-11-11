@@ -75,7 +75,7 @@ function Navbar() {
         {/* Download App Button */}
         <div className="hidden md:block">
           <button onClick={handelclick} className="bg-yellow-500 text-gray-800 font-bold px-6 py-2 rounded-full hover:bg-red-600 transition text-sm lg:text-base">
-            Download App
+            Shope Now
           </button>
         </div>
 
@@ -128,7 +128,7 @@ function Navbar() {
           >
             Food Gallery
           </NavLink>
-         
+
           <NavLink
             to="/contact"
             onClick={() => setMenuOpen(false)}
@@ -139,7 +139,7 @@ function Navbar() {
 
           {/* Mobile Download Button */}
           <button className="bg-red-500 text-white py-2 rounded-full hover:bg-red-600 transition w-full">
-            Download App
+            Shope Now
           </button>
         </ul>
       </div>

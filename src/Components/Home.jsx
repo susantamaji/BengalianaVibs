@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Play, Search } from "lucide-react";
 import pizzaImg from "../assets/Home/pizza.svg"; // replace with your main image
 import food1 from "../assets/Home/slid1.svg";   // side dishes
@@ -39,6 +39,7 @@ const testimonials = [
 
 import { FaUtensils, FaRupeeSign } from "react-icons/fa";
 import Footer from "./Footer";
+import { NavLink } from "react-router-dom";
 
 const menuData = {
   "Combo Thali": [
@@ -60,7 +61,7 @@ const menuData = {
       image: "https://img.freepik.com/premium-photo/special-chicken-thali-from-indian-cuisine-food-platter-consists-chicken-curry-lentils-jeera-rice-roti-onions-selective-focus_726363-1252.jpg?w=2000",
       desc: "Chicken Curry + Jeera Rice + Salad + Papad + Sweets",
     },
-     {
+    {
       name: "Veg Special Combo Thali",
       price: "₹180",
       image: "https://i.pinimg.com/originals/e1/da/d5/e1dad5315972c8a9db86fb01d69c7ecb.jpg",
@@ -117,23 +118,40 @@ const menuData = {
   ],
 }
 const Home = () => {
+  // sliding page----------------------
   const [activeTab, setActiveTab] = useState("Combo Thali");
-  const itemsPerPage = 4;
-  const [currentPage, setCurrentPage] = useState(1);
 
+  const itemsPerPage = 4;
   const totalPages = Math.ceil(offers.length / itemsPerPage);
+
+  const [currentPage, setCurrentPage] = useState(1);
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = offers.slice(indexOfFirstItem, indexOfLastItem);
 
-  const handlePrev = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
-  };
+  const scrollRef = useRef(null);
 
-  const handleNext = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-  };
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+    let scrollAmount = 0;
+
+    const slide = () => {
+      if (!scrollContainer) return;
+      scrollContainer.scrollLeft += 1; // scroll speed
+      scrollAmount += 1;
+
+      // When it reaches the end, reset to start (infinite loop)
+      if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth - scrollContainer.clientWidth) {
+        scrollContainer.scrollLeft = 0;
+        scrollAmount = 0;
+      }
+    };
+
+    const interval = setInterval(slide, 20); // lower = faster
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <>
       <section className="bg-gradient-to-r from-[#FFF8E7] to-[#FFEFD0] py-16 md:py-24 overflow-hidden">
@@ -217,22 +235,26 @@ const Home = () => {
       </section>
 
       {/* spacial offer------------ */}
+
       <section className="bg-white py-16 text-center">
         <h2 className="text-4xl font-bold mb-4">
-          Today <span className="text-red-500">Special</span> Offers
+          Chef’s <span className="text-red-500">Special</span> Offers
         </h2>
         <p className="text-gray-500 max-w-2xl mx-auto mb-10">
-          Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting
-          Industry. Lorem Ipsum Has Been The Industry's Standard Dummy Text Ever
-          Since The 1500s.
+          Discover our chef’s handpicked dishes — rich flavors, authentic recipes, and
+          fresh ingredients crafted just for you.
         </p>
 
-        {/* Cards */}
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 px-6">
-          {currentItems.map((offer) => (
+        {/* Sliding container */}
+        <div
+          ref={scrollRef}
+          className="flex overflow-x-hidden space-x-8 px-6 max-w-6xl mx-auto"
+        >
+          {/* Duplicate list once for seamless infinite scroll */}
+          {[...offers, ...offers].map((offer, index) => (
             <div
-              key={offer.id}
-              className="relative bg-white shadow-lg rounded-2xl p-5 transition-transform transform hover:-translate-y-2 hover:shadow-2xl"
+              key={index}
+              className="min-w-[250px] flex-shrink-0 bg-white shadow-lg rounded-2xl p-5 transition-transform hover:-translate-y-2 hover:shadow-2xl"
             >
               <div className="relative overflow-hidden rounded-full w-40 h-40 mx-auto">
                 <img
@@ -253,7 +275,7 @@ const Home = () => {
                   {offer.name}
                 </h3>
                 <p className="text-gray-400 text-sm mb-4">
-                  Lorem Ipsum Is Simply Dummy Text Of The Printing Industry.
+                  A flavorful delight, freshly prepared and served hot for your perfect meal.
                 </p>
                 <button className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full transition-colors">
                   Order Now
@@ -262,49 +284,7 @@ const Home = () => {
             </div>
           ))}
         </div>
-
-        {/* Pagination */}
-        <div className="flex justify-center items-center gap-4 mt-10">
-          <button
-            onClick={handlePrev}
-            disabled={currentPage === 1}
-            className={`px-4 py-2 rounded-full text-white ${currentPage === 1
-              ? "bg-gray-300 cursor-not-allowed"
-              : "bg-red-500 hover:bg-red-600"
-              }`}
-          >
-            Prev
-          </button>
-
-          {/* Page Indicators */}
-          <div className="flex space-x-2">
-            {Array.from({ length: totalPages }, (_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentPage(index + 1)}
-                className={`w-8 h-8 rounded-full ${currentPage === index + 1
-                  ? "bg-red-500 text-white"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-                  }`}
-              >
-                {index + 1}
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={handleNext}
-            disabled={currentPage === totalPages}
-            className={`px-4 py-2 rounded-full text-white ${currentPage === totalPages
-              ? "bg-gray-300 cursor-not-allowed"
-              : "bg-red-500 hover:bg-red-600"
-              }`}
-          >
-            Next
-          </button>
-        </div>
       </section>
-
 
       <section className="bg-gradient-to-r from-red-50 to-yellow-50 py-16">
         <h2 className="text-3xl font-bold text-center mb-8">
@@ -334,7 +314,7 @@ const Home = () => {
       <section className="bg-gray-50 py-16">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-4xl font-bold mb-10">
-            Our <span className="text-red-500">Menu</span>
+            <NavLink to={"/service"}> Our <span className="text-red-500">Services</span></NavLink>
           </h2>
 
           {/* Tabs */}
@@ -344,8 +324,8 @@ const Home = () => {
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`flex items-center gap-2 px-6 py-3 rounded-full border transition-all duration-300 ${activeTab === tab
-                    ? "bg-red-500 text-white shadow-md"
-                    : "bg-white text-gray-700 border-gray-300 hover:bg-red-100"
+                  ? "bg-red-500 text-white shadow-md"
+                  : "bg-white text-gray-700 border-gray-300 hover:bg-red-100"
                   }`}
               >
                 <FaUtensils />
@@ -383,7 +363,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <Footer/>
+      <Footer />
     </>
   );
 };
